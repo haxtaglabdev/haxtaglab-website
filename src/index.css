@@ -11,7 +11,7 @@
   --color-text-muted: #506184;
   --color-border-subtle: #e2e8f0;
   --color-icon-bg: #eaf1ff;
-  --font-heading: "Lora", serif;
+  --font-heading: "Playfair Display", "Lora", serif;
   --font-sans: "Poppins", sans-serif;
 }
 
@@ -30,6 +30,94 @@ body {
   min-height: 100svh;
 }
 
+/* ===== Hero background curved shape ===== */
+.hero-bg-shape {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 85%,
+    85% 92%,
+    65% 96%,
+    40% 94%,
+    20% 88%,
+    8% 82%,
+    0% 76%
+  );
+}
+
+@media (max-width: 1024px) {
+  .hero-bg-shape {
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 90%,
+      80% 94%,
+      50% 97%,
+      20% 94%,
+      0% 88%
+    );
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-bg-shape {
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 93%,
+      70% 97%,
+      30% 100%,
+      0% 96%
+    );
+  }
+}
+
+/* ===== Hero card floating animations ===== */
+.hero-card-main {
+  animation: hero-float-main 6s ease-in-out infinite;
+}
+
+.hero-card-secondary {
+  animation: hero-float-secondary 7s ease-in-out infinite;
+}
+
+@keyframes hero-float-main {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes hero-float-secondary {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ===== Hero content entrance ===== */
+.hero-content-left {
+  animation: hero-slide-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+@keyframes hero-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== General reveal animation ===== */
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -45,6 +133,7 @@ body {
   animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ===== Service card 3D ===== */
 .service-stage {
   perspective: 1200px;
   perspective-origin: center;
@@ -55,13 +144,17 @@ body {
   backface-visibility: hidden;
 }
 
+/* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .reveal,
-  .service-card {
+  .service-card,
+  .hero-content-left,
+  .hero-card-main,
+  .hero-card-secondary {
     animation: none !important;
     transition: none !important;
   }

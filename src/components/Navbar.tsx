@@ -28,11 +28,21 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Close mobile menu on resize
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) setOpen(false)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-50 w-full border-b border-border-subtle bg-white/95 backdrop-blur-md transition-all ${scrolled ? 'shadow-sm' : ''}`}
+      className={`fixed top-0 right-0 left-0 z-50 w-full bg-white transition-all duration-300 ${scrolled ? 'shadow-md' : 'shadow-sm'}`}
     >
-      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-8 lg:px-16">
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-16">
+        {/* Logo */}
         <a className="group flex items-center gap-2.5" href="#home">
           <div className="flex h-10 w-auto items-center justify-center">
             <img
@@ -42,16 +52,17 @@ export function Navbar() {
             />
           </div>
           <span className="hidden text-[1.25rem] font-bold tracking-tight sm:inline-flex">
-            <span className="text-navy">Haxtag</span>
-            <span className="text-primary">Lab</span>
+            <span className="text-navy">HAXTAG</span>
+            <span className="text-primary">LAB</span>
           </span>
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
+        {/* Desktop nav links - centered */}
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {navLinks.map((link) => (
             <a
               key={link.href}
-              className={`text-sm font-medium transition-colors hover:text-primary ${active === link.href ? 'hover:text-primary text-text-main' : 'text-text-muted'}`}
+              className={`relative text-[14px] font-medium transition-colors duration-200 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-primary hover:after:w-full ${active === link.href ? 'text-primary after:w-full' : 'text-navy/80'}`}
               href={link.href}
             >
               {link.label}
@@ -59,13 +70,14 @@ export function Navbar() {
           ))}
         </nav>
 
+        {/* CTA + mobile toggle */}
         <div className="flex items-center gap-4">
           <a
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-px hover:bg-royal hover:shadow focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
+            className="group hidden items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-cyan-accent px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-px hover:shadow-lg hover:shadow-primary/25 focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none sm:inline-flex"
             href="#contact"
           >
             <span>Discuss a Project</span>
-            <ArrowForwardIcon className="h-4 w-4" />
+            <ArrowForwardIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
           <button
             type="button"
@@ -79,19 +91,28 @@ export function Navbar() {
         </div>
       </div>
 
+      {/* Mobile menu */}
       {open ? (
-        <nav className="border-t border-border-subtle bg-white px-8 py-4 md:hidden" aria-label="Mobile">
+        <nav className="border-t border-border-subtle bg-white px-6 py-4 md:hidden" aria-label="Mobile">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                className="py-1 text-sm font-medium text-text-muted hover:text-primary"
+                className={`py-2 text-sm font-medium transition-colors ${active === link.href ? 'text-primary' : 'text-navy/70 hover:text-primary'}`}
                 href={link.href}
                 onClick={() => setOpen(false)}
               >
                 {link.label}
               </a>
             ))}
+            <a
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-cyan-accent px-6 py-3 text-sm font-semibold text-white"
+              href="#contact"
+              onClick={() => setOpen(false)}
+            >
+              <span>Discuss a Project</span>
+              <ArrowForwardIcon className="h-4 w-4" />
+            </a>
           </div>
         </nav>
       ) : null}
