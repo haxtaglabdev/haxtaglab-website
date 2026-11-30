@@ -173,7 +173,7 @@ export function ContactSection() {
 
               <div>
                 <button
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-8 py-3.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-px hover:bg-royal hover:shadow focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#075bff] to-[#08c8f0] px-8 py-3.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-px hover:bg-royal hover:shadow focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none sm:w-auto"
                   type="submit"
                 >
                   <span>Send</span>

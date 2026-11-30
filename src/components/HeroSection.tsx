@@ -60,7 +60,7 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-16">
-        <div className="hero-content-left flex min-h-[calc(100svh-80px)] flex-col justify-center pt-12 pb-[32vh] sm:pt-16 sm:pb-[29vh] lg:pt-20 lg:pb-[16.5vh]">
+        <div className="hero-content-left flex min-h-[calc(100svh-80px)] flex-col justify-center pt-12 pb-[32vh] sm:pt-16 sm:pb-[29vh] lg:pt-20 lg:pb-[24vh]">
           <div className="flex flex-col items-start lg:items-center">
             <span className="mb-6 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-semibold tracking-[0.15em] text-white/90 uppercase backdrop-blur-sm">
               Digital Studio & Engineering

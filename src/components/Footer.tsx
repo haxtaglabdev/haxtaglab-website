@@ -113,9 +113,13 @@ export function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 pt-8 text-xs text-slate-400 sm:flex-row">
           <div>© 2026 HAXTAGLAB. All rights reserved.</div>
+
           <div className="flex items-center gap-6">
-            <a className="transition-colors hover:text-white" href="#home">
-              Back to top ↑
+            <a
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#075bff] to-[#08c8f0] px-8 py-3.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-px hover:bg-royal hover:shadow focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none sm:w-auto"
+              href="#home"
+            >
+              <span>Back to top ↑</span>
             </a>
           </div>
         </div>
