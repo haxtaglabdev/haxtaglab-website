@@ -142,8 +142,8 @@ a {
 .service-stage {
   perspective: 1200px;
   perspective-origin: center;
-  --svc-x1: 280px;
-  --svc-x2: 460px;
+  --svc-x1: 320px;
+  --svc-x2: 500px;
 }
 
 .service-card {
@@ -153,15 +153,15 @@ a {
 
 @media (max-width: 1279px) {
   .service-stage {
-    --svc-x1: 230px;
-    --svc-x2: 380px;
+    --svc-x1: 255px;
+    --svc-x2: 410px;
   }
 }
 
 @media (max-width: 1023px) {
   .service-stage {
-    --svc-x1: 190px;
-    --svc-x2: 310px;
+    --svc-x1: 210px;
+    --svc-x2: 340px;
   }
 }
 

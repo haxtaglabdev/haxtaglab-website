@@ -27,10 +27,10 @@ function cardStyle(index: number, current: number, total: number, width: number)
   if (offset < -total / 2) offset += total
 
   const compact = width < 768
-  const x1 = width < 768 ? 0 : width < 1024 ? 190 : width < 1280 ? 230 : 280
-  const x2 = width < 768 ? 0 : width < 1024 ? 310 : width < 1280 ? 380 : 460
-  const rot = compact ? 0 : 32
-  const rotFar = compact ? 0 : 45
+  const x1 = width < 768 ? 0 : width < 1024 ? 210 : width < 1280 ? 255 : 320
+  const x2 = width < 768 ? 0 : width < 1024 ? 340 : width < 1280 ? 410 : 500
+  const rot = compact ? 0 : 20
+  const rotFar = compact ? 0 : 30
   const zNear = compact ? 0 : -80
   const zFar = compact ? 0 : -200
 
