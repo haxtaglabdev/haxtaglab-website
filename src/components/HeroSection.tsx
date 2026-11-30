@@ -45,6 +45,15 @@ export function HeroSection() {
       className="relative w-full scroll-mt-20 overflow-hidden bg-white"
       id="home"
     >
+      {/* SVG clip-path definition — smooth Bézier bottom curve */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <clipPath id="hero-curve" clipPathUnits="objectBoundingBox">
+            <path d="M 0,0 L 1,0 L 1,0.90 C 0.68,0.95 0.32,0.87 0,0.92 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
       {/* Hero background shape */}
       <div className="hero-bg-shape absolute inset-0">
         {/* Base dark navy gradient */}

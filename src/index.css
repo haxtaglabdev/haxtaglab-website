@@ -32,44 +32,7 @@ body {
 
 /* ===== Hero background curved shape ===== */
 .hero-bg-shape {
-  clip-path: polygon(
-    0% 0%,
-    100% 0%,
-    100% 85%,
-    85% 92%,
-    65% 96%,
-    40% 94%,
-    20% 88%,
-    8% 82%,
-    0% 76%
-  );
-}
-
-@media (max-width: 1024px) {
-  .hero-bg-shape {
-    clip-path: polygon(
-      0% 0%,
-      100% 0%,
-      100% 90%,
-      80% 94%,
-      50% 97%,
-      20% 94%,
-      0% 88%
-    );
-  }
-}
-
-@media (max-width: 767px) {
-  .hero-bg-shape {
-    clip-path: polygon(
-      0% 0%,
-      100% 0%,
-      100% 93%,
-      70% 97%,
-      30% 100%,
-      0% 96%
-    );
-  }
+  clip-path: url(#hero-curve);
 }
 
 /* ===== Hero card floating animations ===== */

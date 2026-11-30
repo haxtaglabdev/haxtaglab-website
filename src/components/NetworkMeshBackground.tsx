@@ -39,7 +39,7 @@ export function NetworkMeshBackground() {
     let nodes: Node[] = []
     let particles: Particle[] = []
     const connectionDistance = 180
-    const maxConnections = 5
+    const maxConnections = 7
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -53,29 +53,40 @@ export function NetworkMeshBackground() {
 
     function createNodes() {
       const isMobile = width < 768
-      const count = isMobile ? 35 : width < 1024 ? 55 : 85
+      const count = isMobile ? 50 : width < 1024 ? 80 : 140
       nodes = []
 
       for (let i = 0; i < count; i++) {
-        const isBright = Math.random() < 0.15
+        // Weighted distribution: ~72% of nodes in right 62% of canvas
+        let x: number
+        if (Math.random() < 0.72) {
+          x = width * 0.38 + Math.random() * width * 0.62
+        } else {
+          x = Math.random() * width * 0.42
+        }
+
+        const isRight = x > width * 0.45
+        const isBright = Math.random() < (isRight ? 0.22 : 0.08)
         nodes.push({
-          x: Math.random() * width,
+          x,
           y: Math.random() * height,
           vx: (Math.random() - 0.5) * 0.3,
           vy: (Math.random() - 0.5) * 0.3,
           radius: isBright
             ? 1.5 + Math.random() * 2
             : 0.8 + Math.random() * 1.2,
-          opacity: 0.2 + Math.random() * 0.5,
+          opacity: isRight
+            ? 0.25 + Math.random() * 0.55
+            : 0.15 + Math.random() * 0.4,
           pulseSpeed: 0.005 + Math.random() * 0.015,
           pulsePhase: Math.random() * Math.PI * 2,
           isBright,
         })
       }
 
-      // Create traveling particles
+      // Create traveling particles — more on the right side
       particles = []
-      const particleCount = isMobile ? 3 : 8
+      const particleCount = isMobile ? 5 : 14
       for (let i = 0; i < particleCount; i++) {
         particles.push({
           fromNode: Math.floor(Math.random() * count),
