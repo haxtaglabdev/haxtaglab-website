@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { projectTypes } from '../data/site'
-import { CheckCircleIcon, MailIcon, ScheduleIcon, SendIcon } from './Icon'
+import { CheckCircleIcon, CloseIcon, MailIcon, ScheduleIcon, SendIcon } from './Icon'
 import { Reveal } from './Reveal'
 
 type FormValues = {
@@ -182,12 +182,22 @@ export function ContactSection() {
               </div>
 
               {status === 'sent' ? (
-                <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900">
-                  <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                  <span>
-                    WhatsApp has been opened with your project details. Please review the message
-                    and press <strong>Send</strong> in WhatsApp to complete your inquiry.
-                  </span>
+                <div className="flex items-start justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900 transition-all duration-200">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+                    <span className="leading-relaxed">
+                      WhatsApp has been opened with your project details. Please review the message
+                      and press <strong>Send</strong> in WhatsApp to complete your inquiry.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setStatus('idle')}
+                    className="-mr-1 -mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-emerald-700 transition-colors hover:bg-emerald-100 hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    aria-label="Close message"
+                  >
+                    <CloseIcon className="h-4 w-4" />
+                  </button>
                 </div>
               ) : null}
             </form>
