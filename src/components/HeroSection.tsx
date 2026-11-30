@@ -50,6 +50,7 @@ export function HeroSection() {
         <defs>
           <clipPath id="hero-curve" clipPathUnits="objectBoundingBox">
             <path d="M 0,0 L 1,0 L 1,0.90 C 0.68,0.95 0.32,0.87 0,0.92 Z" />
+            <path d="M 0,0 L 1,0 L 1,0.87 C 0.70,0.97 0.35,0.82 0,0.89 Z" />
           </clipPath>
         </defs>
       </svg>
