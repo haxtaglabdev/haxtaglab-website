@@ -9,6 +9,7 @@ import {
   PhoneIcon,
   TikTokIcon,
 } from './Icon'
+import { Reveal } from './Reveal'
 
 const socialLinks = [
   { icon: FacebookIcon, label: 'Facebook', href: 'https://web.facebook.com/HaxtagLab' },
@@ -19,10 +20,10 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="w-full bg-navy text-white">
-      <div className="mx-auto max-w-[1440px] px-8 pt-16 pb-12 lg:px-16">
-        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-12">
-          <div className="flex flex-col gap-5 lg:col-span-5">
+    <footer className="w-full max-w-full overflow-x-clip bg-navy text-white">
+      <div className="mx-auto max-w-[1440px] px-5 pt-12 pb-10 sm:px-6 sm:pt-16 sm:pb-12 lg:px-16">
+        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-5 md:grid-cols-2 lg:grid-cols-12">
+          <Reveal className="flex flex-col gap-5 lg:col-span-5">
             <a className="flex items-center gap-3.5" href="#home">
               <div className="flex h-9 w-auto items-center justify-center rounded bg-white p-1">
                 <img alt="HAXTAGLAB Logo" className="h-7 w-auto object-contain" src={logo} />
@@ -49,24 +50,24 @@ export function Footer() {
                 </a>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-3 lg:col-span-3">
+          <Reveal delay={80} className="flex flex-col gap-3 lg:col-span-3">
             <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
               Navigation
             </span>
             <ul className="flex flex-col gap-2.5 text-sm">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a className="text-slate-300 transition-colors hover:text-white" href={link.href}>
+                  <a className="inline-block py-1 text-slate-300 transition-colors hover:text-white" href={link.href}>
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-3 lg:col-span-4">
+          <Reveal delay={160} className="flex flex-col gap-3 lg:col-span-4">
             <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
               Live Client Systems
             </span>
@@ -107,16 +108,11 @@ export function Footer() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-xs text-slate-400 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 pt-2 text-xs text-slate-400 sm:flex-row">
           <div>© 2026 HAXTAGLAB. All rights reserved.</div>
-          <div className="flex items-center gap-6">
-            <a className="transition-colors hover:text-white" href="#home">
-              Back to top ↑
-            </a>
-          </div>
         </div>
       </div>
     </footer>

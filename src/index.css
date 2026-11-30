@@ -11,29 +11,90 @@
   --color-text-muted: #506184;
   --color-border-subtle: #e2e8f0;
   --color-icon-bg: #eaf1ff;
-  --font-heading: "Lora", serif;
+  --font-heading: "Playfair Display", "Lora", serif;
   --font-sans: "Poppins", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  overflow-y: scroll;
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
+  max-width: 100%;
 }
 
 body {
+  overflow: visible;
   overscroll-behavior: none;
   font-family: var(--font-sans);
 }
 
 #root {
   min-height: 100svh;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
-@keyframes fade-up {
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ===== Hero background curved shape ===== */
+.hero-bg-shape {
+  clip-path: url(#hero-curve);
+}
+
+/* ===== Hero card floating animations ===== */
+.hero-card-main {
+  animation: hero-float-main 6s ease-in-out infinite;
+}
+
+.hero-card-secondary {
+  animation: hero-float-secondary 7s ease-in-out infinite;
+}
+
+@keyframes hero-float-main {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes hero-float-secondary {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ===== Hero content entrance ===== */
+.hero-content-left {
+  animation: hero-slide-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@keyframes hero-slide-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
@@ -41,13 +102,48 @@ body {
   }
 }
 
-.reveal {
-  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
+.page-enter {
+  animation: page-enter 0.45s ease both;
+}
+
+/* ===== Scroll reveal ===== */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* ===== Service card 3D ===== */
 .service-stage {
   perspective: 1200px;
   perspective-origin: center;
+  --svc-x1: 320px;
+  --svc-x2: 500px;
 }
 
 .service-card {
@@ -55,14 +151,65 @@ body {
   backface-visibility: hidden;
 }
 
+@media (max-width: 1279px) {
+  .service-stage {
+    --svc-x1: 255px;
+    --svc-x2: 410px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .service-stage {
+    --svc-x1: 210px;
+    --svc-x2: 340px;
+  }
+}
+
+/* ===== Mobile menu ===== */
+.mobile-menu {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.mobile-menu.is-open {
+  max-height: 28rem;
+  opacity: 1;
+}
+
+/* ===== Image zoom (pointer devices only) ===== */
+.media-zoom img {
+  transform: scale(1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .media-zoom:hover img {
+    transform: scale(1.035);
+  }
+}
+
+/* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .reveal,
-  .service-card {
+  .reveal.is-revealed,
+  .service-card,
+  .hero-content-left,
+  .hero-card-main,
+  .hero-card-secondary,
+  .page-enter,
+  .mobile-menu,
+  .media-zoom img {
     animation: none !important;
     transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

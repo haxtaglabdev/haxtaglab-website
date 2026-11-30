@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { projectTypes } from '../data/site'
-import { CheckCircleIcon, MailIcon, ScheduleIcon, SendIcon } from './Icon'
+import { CheckCircleIcon, CloseIcon, MailIcon, ScheduleIcon, SendIcon } from './Icon'
+import { Reveal } from './Reveal'
 
 type FormValues = {
   fullName: string
@@ -70,9 +71,9 @@ export function ContactSection() {
     'w-full rounded-lg border bg-white px-4 text-sm text-navy outline-none transition-all placeholder:text-text-muted/60 focus:border-primary focus:ring-1 focus:ring-primary'
 
   return (
-    <section className="w-full scroll-mt-20 border-b border-border-subtle bg-white py-24" id="contact">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-16 px-8 lg:px-16">
-        <div className="mx-auto max-w-2xl text-center">
+    <section className="w-full max-w-full scroll-mt-20 overflow-x-clip border-b border-border-subtle bg-white py-16 sm:py-20 lg:py-24" id="contact">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-12 px-5 sm:gap-16 sm:px-6 lg:px-16">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <span className="mb-3 block text-xs font-semibold tracking-wider text-primary uppercase">
             Get In Touch
           </span>
@@ -83,10 +84,10 @@ export function ContactSection() {
             Tell us what you are planning to build. Let’s discuss your goals and find a practical way
             forward.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          <div className="rounded-2xl border border-border-subtle bg-surface-base p-8 shadow-sm lg:col-span-7 lg:p-10">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="rounded-2xl border border-border-subtle bg-surface-base p-5 shadow-sm sm:p-8 lg:col-span-7 lg:p-10">
             <form className="flex flex-col gap-6" onSubmit={onSubmit} noValidate>
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-medium tracking-wider text-navy uppercase" htmlFor="full-name">
@@ -172,7 +173,7 @@ export function ContactSection() {
 
               <div>
                 <button
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-8 py-3.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-px hover:bg-royal hover:shadow focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#075bff] to-[#08c8f0] px-8 py-3.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-px hover:bg-royal hover:shadow focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none sm:w-auto"
                   type="submit"
                 >
                   <span>Send</span>
@@ -181,19 +182,29 @@ export function ContactSection() {
               </div>
 
               {status === 'sent' ? (
-                <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900">
-                  <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                  <span>
-                    WhatsApp has been opened with your project details. Please review the message
-                    and press <strong>Send</strong> in WhatsApp to complete your inquiry.
-                  </span>
+                <div className="flex items-start justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900 transition-all duration-200">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+                    <span className="leading-relaxed">
+                      WhatsApp has been opened with your project details. Please review the message
+                      and press <strong>Send</strong> in WhatsApp to complete your inquiry.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setStatus('idle')}
+                    className="-mr-1 -mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-emerald-700 transition-colors hover:bg-emerald-100 hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    aria-label="Close message"
+                  >
+                    <CloseIcon className="h-4 w-4" />
+                  </button>
                 </div>
               ) : null}
             </form>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <div className="flex flex-col gap-6 rounded-2xl bg-navy p-8 text-white shadow-lg lg:p-10">
+          <Reveal delay={90} className="flex flex-col gap-6 lg:col-span-5">
+            <div className="flex flex-col gap-6 rounded-2xl bg-navy p-6 text-white shadow-lg sm:p-8 lg:p-10">
               <div>
                 <span className="mb-2 block text-xs font-semibold tracking-wider text-cyan-accent uppercase">
                   Direct Contact
@@ -232,7 +243,7 @@ export function ContactSection() {
                 and designers who actually build products.
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

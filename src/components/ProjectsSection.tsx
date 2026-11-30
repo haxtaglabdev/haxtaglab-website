@@ -1,12 +1,13 @@
 import { projects } from '../data/site'
 import { BrowserFrame } from './BrowserFrame'
 import { OpenInNewIcon } from './Icon'
+import { Reveal } from './Reveal'
 
 export function ProjectsSection() {
   return (
-    <section className="w-full scroll-mt-20 border-b border-border-subtle bg-white py-24" id="projects">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-16 px-8 lg:px-16">
-        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+    <section className="w-full max-w-full scroll-mt-20 overflow-x-clip border-b border-border-subtle bg-white py-16 sm:py-20 lg:py-24" id="projects">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-12 px-5 sm:gap-16 sm:px-6 lg:px-16">
+        <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <span className="mb-3 block text-xs font-semibold tracking-wider text-primary uppercase">
             Projects
           </span>
@@ -17,17 +18,17 @@ export function ProjectsSection() {
             Explore recent production systems deployed for active businesses, engineered to simplify
             customer interaction and streamline back-office operations.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="flex flex-col gap-16">
-          {projects.map((project) => {
+        <div className="flex flex-col gap-10 sm:gap-16">
+          {projects.map((project, index) => {
             const preview = (
               <div
-                className={`flex items-center justify-center p-6 lg:col-span-7 lg:p-10 ${project.panelClass} ${project.layout === 'image-right' ? 'order-1 lg:order-2' : ''}`}
+                className={`media-zoom flex items-center justify-center p-4 sm:p-6 lg:col-span-7 lg:p-10 ${project.panelClass} ${project.layout === 'image-right' ? 'order-1 lg:order-2' : ''}`}
               >
                 <div className="w-full overflow-hidden rounded-xl border border-white/20 shadow-xl">
                   <BrowserFrame url={project.urlLabel} trafficLights>
-                    <div className="h-110 w-full overflow-hidden bg-slate-900">
+                    <div className="h-56 w-full overflow-hidden bg-slate-900 sm:h-80 lg:h-110">
                       <img
                         alt={project.imageAlt}
                         className="h-full w-full object-cover object-top"
@@ -41,7 +42,7 @@ export function ProjectsSection() {
 
             const details = (
               <div
-                className={`flex flex-col justify-between bg-white p-8 lg:col-span-5 lg:p-12 ${project.layout === 'image-right' ? 'order-2 lg:order-1' : ''}`}
+                className={`flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-5 lg:p-12 ${project.layout === 'image-right' ? 'order-2 lg:order-1' : ''}`}
               >
                 <div>
                   <span
@@ -49,11 +50,11 @@ export function ProjectsSection() {
                   >
                     {project.badge}
                   </span>
-                  <h3 className="font-heading text-2xl leading-snug font-bold text-navy lg:text-3xl">
+                  <h3 className="font-heading text-xl leading-snug font-bold text-navy sm:text-2xl lg:text-3xl">
                     {project.title}
                   </h3>
                   <p className="mt-4 text-sm leading-relaxed text-text-muted">{project.description}</p>
-                  <div className="mt-8 grid grid-cols-2 gap-4 border-t border-border-subtle pt-6">
+                  <div className="mt-8 grid grid-cols-1 gap-4 border-t border-border-subtle pt-6 min-[400px]:grid-cols-2">
                     <div>
                       <span className="block text-xs text-text-muted">{project.benefitLabel}</span>
                       <span className="font-heading mt-1 block text-sm font-semibold text-navy">
@@ -70,7 +71,7 @@ export function ProjectsSection() {
                 </div>
                 <div className="mt-8 border-t border-border-subtle pt-6">
                   <a
-                    className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-px hover:bg-royal focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-px hover:bg-royal focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none sm:w-auto"
                     href={project.url}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -83,9 +84,11 @@ export function ProjectsSection() {
             )
 
             return (
-              <article
+              <Reveal
+                as="article"
                 key={project.id}
-                className="grid grid-cols-1 overflow-hidden rounded-2xl border border-border-subtle bg-surface-base shadow-sm transition-shadow hover:shadow-md lg:grid-cols-12"
+                delay={index * 70}
+                className="grid grid-cols-1 overflow-hidden rounded-2xl border border-border-subtle bg-surface-base shadow-sm transition-shadow duration-300 hover:shadow-md lg:grid-cols-12"
               >
                 {project.layout === 'image-left' ? (
                   <>
@@ -98,7 +101,7 @@ export function ProjectsSection() {
                     {preview}
                   </>
                 )}
-              </article>
+              </Reveal>
             )
           })}
         </div>
