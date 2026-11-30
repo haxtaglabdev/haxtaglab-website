@@ -2,6 +2,41 @@
 import { ArrowForwardIcon } from './Icon'
 import { NetworkMeshBackground } from './NetworkMeshBackground'
 
+function ShieldCheckIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  )
+}
+
+function LightningIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+    </svg>
+  )
+}
+
 export function HeroSection() {
   return (
     <section
@@ -40,7 +75,7 @@ export function HeroSection() {
 
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 lg:px-16">
-        <div className="grid min-h-[calc(100vh-80px)] grid-cols-1 items-center gap-8 pt-16 pb-[22vh] lg:grid-cols-12 lg:gap-6 lg:pt-24 lg:pb-[26vh]">
+        <div className="grid min-h-[calc(100vh-80px)] grid-cols-1 items-center gap-8 pt-16 pb-[22vh] lg:grid-cols-12 lg:gap-6 lg:pt-20 lg:pb-[20.5vh]">
           {/* Left side content */}
           <div className="hero-content-left flex flex-col items-start lg:col-span-6 xl:col-span-6">
             {/* Category badge */}
@@ -49,7 +84,7 @@ export function HeroSection() {
             </span>
 
             {/* Main heading */}
-            <h1 className="font-heading text-[2.5rem] leading-[1.12] font-bold tracking-tight text-white sm:text-[3rem] lg:text-[3.5rem] xl:text-[3.8rem]">
+            <h1 className="font-heading text-[2.5rem] leading-[1.12] font-bold tracking-tight text-white sm:text-[3rem] lg:text-[3.5rem] xl:text-[3.5rem]">
               Building Digital Products
               <br className="hidden sm:block" />
               {' '}That Move Businesses
@@ -65,7 +100,7 @@ export function HeroSection() {
             </p>
 
             {/* CTA Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4 lg:mt-6">
               <a
                 className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#075bff] to-[#08c8f0] px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-px hover:shadow-xl hover:shadow-primary/40 focus-visible:ring-2 focus-visible:ring-cyan-accent/60 focus-visible:outline-none"
                 href="#contact"
@@ -81,10 +116,43 @@ export function HeroSection() {
               </a>
             </div>
 
+          <div className="mt-14 flex w-full items-start gap-8 border-t border-white/10 pt-8 lg:mt-16">
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5">
+                  <ShieldCheckIcon className="h-5 w-5 text-white/90" />
+                </div>
+                <div>
+                  <span className="block text-[15px] font-bold text-white">
+                    100% Trust
+                  </span>
+                  <span className="block text-[12px] leading-snug text-white/55">
+                    full ownership
+                  </span>
+                </div>
+              </div>
+
+              <div className="h-14 w-px bg-white/15" aria-hidden="true" />
+
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5">
+                  <LightningIcon className="h-5 w-5 text-white/90" />
+                </div>
+                <div>
+                  <span className="block text-[15px] font-bold text-white">
+                    Production-Ready
+                  </span>
+                  <span className="block text-[12px] leading-snug text-white/55">
+                    Built for stability, usability,<br />and speed
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
 
           </div>
         </div>
-      </div>
     </section>
   )
 }
