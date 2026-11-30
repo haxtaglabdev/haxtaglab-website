@@ -1,43 +1,6 @@
-import dinemarkImg from '../assets/dinemark.png'
-import maduImg from '../assets/madu-tseylon.png'
+
 import { ArrowForwardIcon } from './Icon'
-import { BrowserFrame } from './BrowserFrame'
 import { NetworkMeshBackground } from './NetworkMeshBackground'
-
-function ShieldCheckIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      <path d="m9 12 2 2 4-4" />
-    </svg>
-  )
-}
-
-function LightningIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-    </svg>
-  )
-}
 
 export function HeroSection() {
   return (
@@ -49,7 +12,6 @@ export function HeroSection() {
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
           <clipPath id="hero-curve" clipPathUnits="objectBoundingBox">
-            <path d="M 0,0 L 1,0 L 1,0.90 C 0.68,0.95 0.32,0.87 0,0.92 Z" />
             <path d="M 0,0 L 1,0 L 1,0.87 C 0.70,0.97 0.35,0.82 0,0.89 Z" />
           </clipPath>
         </defs>
@@ -78,7 +40,7 @@ export function HeroSection() {
 
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 lg:px-16">
-        <div className="grid min-h-[calc(100vh-80px)] grid-cols-1 items-center gap-8 py-12 lg:grid-cols-12 lg:gap-6 lg:py-0">
+        <div className="grid min-h-[calc(100vh-80px)] grid-cols-1 items-center gap-8 pt-16 pb-[22vh] lg:grid-cols-12 lg:gap-6 lg:pt-24 lg:pb-[26vh]">
           {/* Left side content */}
           <div className="hero-content-left flex flex-col items-start lg:col-span-6 xl:col-span-6">
             {/* Category badge */}
@@ -119,38 +81,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            {/* Trust indicators */}
-            <div className="mt-14 flex w-full items-start gap-8 border-t border-white/10 pt-8 lg:mt-16">
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5">
-                  <ShieldCheckIcon className="h-5 w-5 text-white/90" />
-                </div>
-                <div>
-                  <span className="block text-[15px] font-bold text-white">
-                    Client-Owned
-                  </span>
-                  <span className="block text-[12px] leading-snug text-white/55">
-                    Transparent codebases &<br />full IP ownership
-                  </span>
-                </div>
-              </div>
 
-              <div className="h-14 w-px bg-white/15" aria-hidden="true" />
-
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5">
-                  <LightningIcon className="h-5 w-5 text-white/90" />
-                </div>
-                <div>
-                  <span className="block text-[15px] font-bold text-white">
-                    Production-Ready
-                  </span>
-                  <span className="block text-[12px] leading-snug text-white/55">
-                    Built for stability, usability,<br />and speed
-                  </span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
