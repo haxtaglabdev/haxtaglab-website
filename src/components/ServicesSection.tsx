@@ -46,7 +46,7 @@ function cardStyle(index: number, current: number, total: number, width: number)
   }
   if (offset === -1) {
     return {
-      transform: `translateX(-${x1}px) translateZ(${zNear}px) rotateY(${rot}deg) scale(${compact ? 0.94 : 0.86})`,
+      transform: `translateX(-${x1}px) translateZ(${zNear}px) rotateY(-${rot}deg) scale(${compact ? 0.94 : 0.86})`,
       opacity: compact ? 0 : 0.75,
       zIndex: compact ? 10 : 20,
       pointerEvents: compact ? 'none' : 'auto',
@@ -56,7 +56,7 @@ function cardStyle(index: number, current: number, total: number, width: number)
   }
   if (offset === 1) {
     return {
-      transform: `translateX(${x1}px) translateZ(${zNear}px) rotateY(-${rot}deg) scale(${compact ? 0.94 : 0.86})`,
+      transform: `translateX(${x1}px) translateZ(${zNear}px) rotateY(${rot}deg) scale(${compact ? 0.94 : 0.86})`,
       opacity: compact ? 0 : 0.75,
       zIndex: compact ? 10 : 20,
       pointerEvents: compact ? 'none' : 'auto',
@@ -66,7 +66,7 @@ function cardStyle(index: number, current: number, total: number, width: number)
   }
   if (offset < -1) {
     return {
-      transform: `translateX(-${x2}px) translateZ(${zFar}px) rotateY(${rotFar}deg) scale(0.72)`,
+      transform: `translateX(-${x2}px) translateZ(${zFar}px) rotateY(-${rotFar}deg) scale(0.72)`,
       opacity: 0,
       zIndex: 10,
       pointerEvents: 'none',
@@ -74,7 +74,7 @@ function cardStyle(index: number, current: number, total: number, width: number)
     }
   }
   return {
-    transform: `translateX(${x2}px) translateZ(${zFar}px) rotateY(-${rotFar}deg) scale(0.72)`,
+    transform: `translateX(${x2}px) translateZ(${zFar}px) rotateY(${rotFar}deg) scale(0.72)`,
     opacity: 0,
     zIndex: 10,
     pointerEvents: 'none',
