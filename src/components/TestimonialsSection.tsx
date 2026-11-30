@@ -1,4 +1,5 @@
 import { testimonials, testimonialStats } from '../data/site'
+import { Reveal } from './Reveal'
 
 function StarRating() {
   return (
@@ -21,12 +22,11 @@ function StarRating() {
 export function TestimonialsSection() {
   return (
     <section
-      className="w-full scroll-mt-20 border-b border-border-subtle bg-white"
+      className="w-full max-w-full scroll-mt-20 overflow-x-clip border-b border-border-subtle bg-white"
       id="testimonials"
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-16 px-8 py-24 lg:px-16">
-        {/* ── Header ── */}
-        <div className="mx-auto flex w-full max-w-3xl flex-col items-center text-center">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-12 px-5 py-16 sm:gap-16 sm:px-6 sm:py-20 lg:px-16 lg:py-24">
+        <Reveal className="mx-auto flex w-full max-w-3xl flex-col items-center text-center">
           <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-primary uppercase">
             Trust & Results
           </span>
@@ -38,14 +38,13 @@ export function TestimonialsSection() {
             engineering, and measurable business impact. Here is how we deliver for forward-thinking
             businesses.
           </p>
-        </div>
+        </Reveal>
 
-        {/* ── Stats bar ── */}
-        <div className="mx-auto w-full max-w-5xl rounded-2xl border border-slate-100 bg-surface-base/60 px-4 py-7 shadow-sm sm:px-8">
+        <Reveal className="mx-auto w-full max-w-5xl rounded-2xl border border-slate-100 bg-surface-base/60 px-4 py-7 shadow-sm sm:px-8">
           <div className="grid grid-cols-2 gap-y-8 lg:grid-cols-4 lg:divide-x lg:divide-border-subtle">
             {testimonialStats.map((stat) => (
-              <div key={stat.id} className="flex flex-col items-center text-center px-4">
-                <p className="flex items-baseline gap-1.5">
+              <div key={stat.id} className="flex flex-col items-center px-2 text-center sm:px-4">
+                <p className="flex flex-wrap items-baseline justify-center gap-1.5">
                   <span className={`text-2xl font-bold tracking-tight sm:text-3xl ${stat.accentClass}`}>
                     {stat.value}
                   </span>
@@ -62,14 +61,15 @@ export function TestimonialsSection() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
 
-        {/* ── Testimonial cards 3×2 ── */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((item) => (
-            <article
+          {testimonials.map((item, index) => (
+            <Reveal
+              as="article"
               key={item.id}
-              className="flex h-full flex-col rounded-2xl border border-slate-100 bg-surface-card p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
+              delay={index * 80}
+              className="flex h-full flex-col rounded-2xl border border-slate-100 bg-surface-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-md sm:p-7"
             >
               <StarRating />
 
@@ -92,7 +92,7 @@ export function TestimonialsSection() {
                   </p>
                 </div>
               </footer>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

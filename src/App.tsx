@@ -10,9 +10,9 @@ import { TestimonialsSection } from './components/TestimonialsSection'
 
 function App() {
   return (
-    <div className="bg-white font-sans text-text-main antialiased selection:bg-primary/20 selection:text-primary">
+    <div className="page-enter bg-white font-sans text-text-main antialiased selection:bg-primary/20 selection:text-primary">
       <Navbar />
-      <main className="w-full pt-20">
+      <main className="w-full max-w-full overflow-x-clip pt-20">
         <HeroSection />
         <AboutSection />
         <ServicesSection />

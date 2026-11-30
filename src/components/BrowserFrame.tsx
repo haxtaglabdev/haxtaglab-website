@@ -37,10 +37,10 @@ export function BrowserFrame({
           )}
         </div>
         <div
-          className={`flex items-center gap-1.5 rounded-md border border-slate-200 bg-white font-sans text-text-muted ${compact ? 'px-3 py-0.5 text-[10px]' : 'px-4 py-1 text-[11px]'}`}
+          className={`flex min-w-0 max-w-[58%] items-center gap-1.5 overflow-hidden rounded-md border border-slate-200 bg-white font-sans text-text-muted sm:max-w-none ${compact ? 'px-3 py-0.5 text-[10px]' : 'px-2 py-1 text-[11px] sm:px-4'}`}
         >
-          <LockIcon className={`${compact ? 'h-2.5 w-2.5' : 'h-3 w-3'} text-emerald-500`} />
-          <span>{url}</span>
+          <LockIcon className={`${compact ? 'h-2.5 w-2.5' : 'h-3 w-3'} shrink-0 text-emerald-500`} />
+          <span className="truncate">{url}</span>
         </div>
         {trafficLights ? (
           <RefreshIcon className="h-3.5 w-3.5 text-text-muted" />

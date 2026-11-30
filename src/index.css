@@ -15,19 +15,41 @@
   --font-sans: "Poppins", sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  overflow-y: scroll;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
+  max-width: 100%;
 }
 
 body {
+  overflow: visible;
   overscroll-behavior: none;
   font-family: var(--font-sans);
 }
 
 #root {
   min-height: 100svh;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 /* ===== Hero background curved shape ===== */
@@ -66,13 +88,13 @@ body {
 
 /* ===== Hero content entrance ===== */
 .hero-content-left {
-  animation: hero-slide-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  animation: hero-slide-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 @keyframes hero-slide-up {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
@@ -80,31 +102,94 @@ body {
   }
 }
 
-/* ===== General reveal animation ===== */
-@keyframes fade-up {
+@keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(18px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
+.page-enter {
+  animation: page-enter 0.45s ease both;
+}
+
+/* ===== Scroll reveal ===== */
 .reveal {
-  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
 
 /* ===== Service card 3D ===== */
 .service-stage {
   perspective: 1200px;
   perspective-origin: center;
+  --svc-x1: 280px;
+  --svc-x2: 460px;
 }
 
 .service-card {
   transform-style: preserve-3d;
   backface-visibility: hidden;
+}
+
+@media (max-width: 1279px) {
+  .service-stage {
+    --svc-x1: 230px;
+    --svc-x2: 380px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .service-stage {
+    --svc-x1: 190px;
+    --svc-x2: 310px;
+  }
+}
+
+/* ===== Mobile menu ===== */
+.mobile-menu {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.mobile-menu.is-open {
+  max-height: 28rem;
+  opacity: 1;
+}
+
+/* ===== Image zoom (pointer devices only) ===== */
+.media-zoom img {
+  transform: scale(1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .media-zoom:hover img {
+    transform: scale(1.035);
+  }
 }
 
 /* ===== Reduced motion ===== */
@@ -114,11 +199,17 @@ body {
   }
 
   .reveal,
+  .reveal.is-revealed,
   .service-card,
   .hero-content-left,
   .hero-card-main,
-  .hero-card-secondary {
+  .hero-card-secondary,
+  .page-enter,
+  .mobile-menu,
+  .media-zoom img {
     animation: none !important;
     transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
