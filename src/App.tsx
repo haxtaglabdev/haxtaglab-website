@@ -1,4 +1,5 @@
 import { AboutSection } from './components/AboutSection'
+import { BackToTop } from './components/BackToTop'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
 import { HeroSection } from './components/HeroSection'
@@ -22,6 +23,7 @@ function App() {
         <ContactSection />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   )
 }

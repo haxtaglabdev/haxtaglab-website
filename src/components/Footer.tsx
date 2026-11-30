@@ -22,7 +22,7 @@ export function Footer() {
   return (
     <footer className="w-full max-w-full overflow-x-clip bg-navy text-white">
       <div className="mx-auto max-w-[1440px] px-5 pt-12 pb-10 sm:px-6 sm:pt-16 sm:pb-12 lg:px-16">
-        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-5 md:grid-cols-2 lg:grid-cols-12">
           <Reveal className="flex flex-col gap-5 lg:col-span-5">
             <a className="flex items-center gap-3.5" href="#home">
               <div className="flex h-9 w-auto items-center justify-center rounded bg-white p-1">
@@ -111,17 +111,8 @@ export function Footer() {
           </Reveal>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-xs text-slate-400 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 pt-2 text-xs text-slate-400 sm:flex-row">
           <div>© 2026 HAXTAGLAB. All rights reserved.</div>
-
-          <div className="flex items-center gap-6">
-            <a
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#075bff] to-[#08c8f0] px-8 py-3.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-px hover:bg-royal hover:shadow focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none sm:w-auto"
-              href="#home"
-            >
-              <span>Back to top ↑</span>
-            </a>
-          </div>
         </div>
       </div>
     </footer>
