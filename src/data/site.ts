@@ -325,36 +325,6 @@ export const testimonials: TestimonialItem[] = [
     initials: 'KJ',
     avatarColor: 'bg-primary',
   },
-  {
-    id: 'testimonial-04',
-    quote:
-      '"Their precision in designing user journeys for our financial dashboard was outstanding. They took dense analytics data and transformed it into a clear, enjoyable interface that our clients frequently compliment."',
-    name: 'Amanda Alwis',
-    role: 'Head of Product',
-    company: 'TriEdge Systems',
-    initials: 'AA',
-    avatarColor: 'bg-primary',
-  },
-  {
-    id: 'testimonial-05',
-    quote:
-      '"Handling high cart volumes with multi-tier payment gateways was our primary worry. HAXTAGLAB solved every bottleneck with resilient API integrations and a super clean checkout flow."',
-    name: 'Naveen Fernando',
-    role: 'CTO',
-    company: 'Ceylon Retail Direct',
-    initials: 'NF',
-    avatarColor: 'bg-primary',
-  },
-  {
-    id: 'testimonial-06',
-    quote:
-      '"Having direct access to senior engineers instead of dealing with ticketing overhead makes our ongoing maintenance painless. Security patches, performance tuning, and new features roll out fast."',
-    name: 'Tharindu Silva',
-    role: 'Managing Partner',
-    company: 'Horizon Ventures',
-    initials: 'TS',
-    avatarColor: 'bg-primary',
-  },
 ]
 
 export const projectTypes = [

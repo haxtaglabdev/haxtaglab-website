@@ -142,47 +142,6 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-
-          {/* Right side - Floating project cards */}
-          <div className="relative flex w-full items-center justify-center lg:col-span-6 xl:col-span-6">
-            <div className="relative mx-auto w-full max-w-[520px] pb-20 lg:ml-auto lg:pb-10">
-              {/* Main card - Dinemark */}
-              <div className="hero-card-main relative z-20">
-                <BrowserFrame url="dinemark.online" trafficLights>
-                  <div className="relative h-56 overflow-hidden bg-slate-100 sm:h-64">
-                    <img
-                      alt="Dinemark Platform Live Preview"
-                      className="h-full w-full object-cover object-top"
-                      src={dinemarkImg}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between border-t border-slate-100 bg-white px-4 py-3">
-                    <span className="text-[13px] font-semibold text-navy">
-                      Dinemark Ordering Platform
-                    </span>
-                  </div>
-                </BrowserFrame>
-              </div>
-
-              {/* Secondary card - Madu Tseylon */}
-              <div className="hero-card-secondary absolute -right-4 -bottom-6 z-10 hidden w-[80%] sm:block lg:-right-6 lg:-bottom-4">
-                <BrowserFrame url="madutseylon.com" compact>
-                  <div className="h-36 overflow-hidden bg-slate-100 sm:h-44">
-                    <img
-                      alt="Madu Tseylon Tours Live Preview"
-                      className="h-full w-full object-cover object-top"
-                      src={maduImg}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between border-t border-slate-100 bg-white px-3 py-2">
-                    <span className="text-[11px] font-semibold text-navy">
-                      Madu Tseylon Tourism Website
-                    </span>
-                  </div>
-                </BrowserFrame>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
