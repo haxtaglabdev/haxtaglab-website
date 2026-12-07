@@ -1,0 +1,131 @@
+import { ArrowForwardIcon } from './Icon'
+import { NetworkMeshBackground } from './NetworkMeshBackground'
+
+function ShieldCheckIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  )
+}
+
+function LightningIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+    </svg>
+  )
+}
+
+export function HeroSection() {
+  return (
+    <section
+      className="relative w-full max-w-full scroll-mt-20 overflow-hidden bg-white"
+      id="home"
+    >
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <clipPath id="hero-curve" clipPathUnits="objectBoundingBox">
+            <path d="M 0,0 L 1,0 L 1,0.87 C 0.70,0.97 0.35,0.82 0,0.89 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div className="hero-bg-shape absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#021041] via-[#071b63] to-[#0a3bba]" />
+        <div className="absolute top-0 right-0 h-full w-3/5 bg-gradient-to-l from-[#1649d8]/60 via-[#0a4fd4]/30 to-transparent" />
+        <div className="absolute right-0 bottom-0 h-2/3 w-2/5 bg-gradient-to-tl from-[#08c8f0]/8 via-transparent to-transparent" />
+        <div className="absolute -top-20 -right-20 h-96 w-96 rounded-full bg-[#1649d8]/30 blur-3xl" />
+        <div className="absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-[#075bff]/20 blur-3xl" />
+        <NetworkMeshBackground />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-16">
+        <div className="hero-content-left flex min-h-[calc(100svh-80px)] flex-col justify-center pt-12 pb-[32vh] sm:pt-16 sm:pb-[29vh] lg:pt-20 lg:pb-[24vh]">
+          <div className="flex flex-col items-start lg:items-center">
+            <span className="mb-6 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-semibold tracking-[0.15em] text-white/90 uppercase backdrop-blur-sm">
+              Digital Studio & Engineering
+            </span>
+
+            <h1 className="font-heading text-[2.25rem] leading-[1.14] font-bold tracking-tight text-white sm:text-[3rem] sm:leading-[1.12] lg:text-center lg:text-[3.5rem]">
+              Turning Ideas Into
+              <br className="hidden sm:block" />
+              {' '}Digital Experiences.
+            </h1>
+          </div>
+
+          <div className="mt-8 flex w-full flex-col gap-8 lg:mx-auto lg:mt-12 lg:max-w-[920px] lg:flex-row lg:items-center lg:gap-16">
+            <p className="max-w-[480px] text-[15px] leading-relaxed text-white/70 sm:text-[16px] lg:shrink lg:text-[17px]">
+              We design and develop modern websites, custom web applications, and
+              creative digital solutions that help businesses grow, connect, and
+              stand out.
+            </p>
+
+            <div className="flex w-full flex-col gap-6 lg:w-auto lg:items-end">
+              <div className="flex w-full flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:w-auto lg:flex-nowrap lg:gap-5">
+                <a
+                  className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#075bff] to-[#08c8f0] px-7 py-3.5 text-[15px] font-semibold whitespace-nowrap text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-px hover:shadow-xl hover:shadow-primary/40 focus-visible:ring-2 focus-visible:ring-cyan-accent/60 focus-visible:outline-none sm:w-auto"
+                  href="#contact"
+                >
+                  <span>Discuss Your Project</span>
+                  <ArrowForwardIcon className="h-[18px] w-[18px] transition-transform duration-200 group-hover:translate-x-1" />
+                </a>
+                <a
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-6 py-3.5 text-[15px] font-semibold whitespace-nowrap text-white transition-all duration-300 hover:border-white/60 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none sm:w-auto"
+                  href="#projects"
+                >
+                  <span>Explore Our Work</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-start gap-5 sm:gap-6 lg:gap-10">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5">
+                    <ShieldCheckIcon className="h-5 w-5 text-white/90" />
+                  </div>
+                  <div>
+                    <span className="block text-[15px] font-bold text-white">100% Trust</span>
+                    <span className="block text-[12px] leading-snug text-white/55">full ownership</span>
+                  </div>
+                </div>
+
+                <div className="hidden h-14 w-px bg-white/15 min-[400px]:block" aria-hidden="true" />
+
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5">
+                    <LightningIcon className="h-5 w-5 text-white/90" />
+                  </div>
+                  <div>
+                    <span className="block text-[15px] font-bold text-white">Production-Ready</span>
+                    <span className="block text-[12px] leading-snug text-white/55">
+                      Built for stability, usability,<br />and speed
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
