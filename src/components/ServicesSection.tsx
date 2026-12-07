@@ -21,11 +21,14 @@ const icons = {
   tune: TuneIcon,
 }
 
-function cardStyle(index: number, current: number, total: number, width: number): CSSProperties {
+function getCardOffset(index: number, current: number, total: number): number {
   let offset = index - current
   if (offset > total / 2) offset -= total
   if (offset < -total / 2) offset += total
+  return offset
+}
 
+function cardStyle(offset: number, width: number): CSSProperties {
   const compact = width < 768
   const x1 = width < 768 ? 0 : width < 1024 ? 210 : width < 1280 ? 255 : 320
   const x2 = width < 768 ? 0 : width < 1024 ? 340 : width < 1280 ? 410 : 500
@@ -117,18 +120,27 @@ export function ServicesSection() {
           <div className="service-stage relative flex min-h-[460px] w-full items-center justify-center px-0 sm:min-h-[520px] sm:px-4 lg:min-h-[580px]">
             {services.map((service, index) => {
               const Icon = icons[service.icon]
+              const offset = getCardOffset(index, current, total)
+              const isCompact = width < 768
+              const isInteractive = offset === 0 || (!isCompact && Math.abs(offset) <= 1)
+              const isHiddenMobile = index !== current && isCompact
+
               return (
-                <button
-                  type="button"
+                <article
                   key={service.id}
                   className="service-card absolute flex h-auto min-h-[420px] w-[min(100%,320px)] cursor-pointer flex-col justify-between rounded-3xl border border-white/15 bg-gradient-to-b from-[#1b153b] via-[#13102d] to-[#0b091f] p-6 text-left text-white shadow-2xl transition-[transform,opacity,box-shadow,border-color] duration-500 ease-out select-none sm:min-h-[510px] sm:w-[380px] sm:p-8"
-                  style={cardStyle(index, current, total, width)}
-                  onClick={() => setCurrent(index)}
-                  aria-label={`Show ${service.title}`}
-                  aria-hidden={index !== current && width < 768}
-                  tabIndex={index !== current && width < 768 ? -1 : 0}
+                  style={cardStyle(offset, width)}
+                  aria-hidden={isHiddenMobile}
                 >
-                  <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    className={`absolute inset-0 z-0 rounded-3xl focus-visible:ring-2 focus-visible:ring-cyan-accent/60 focus-visible:outline-none ${isInteractive ? 'cursor-pointer' : 'pointer-events-none'}`}
+                    onClick={() => setCurrent(index)}
+                    aria-label={`Show ${service.title}`}
+                    aria-pressed={index === current}
+                    tabIndex={isInteractive ? 0 : -1}
+                  />
+                  <div className="pointer-events-none relative z-10 flex items-center justify-between">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-cyan-accent shadow-inner backdrop-blur-md">
                       <Icon className="h-6 w-6" />
                     </div>
@@ -136,7 +148,7 @@ export function ServicesSection() {
                       {service.indexLabel}
                     </span>
                   </div>
-                  <div className="my-auto py-4">
+                  <div className="pointer-events-none relative z-10 my-auto py-4">
                     <h3 className="font-heading mb-3 text-xl leading-snug font-bold tracking-tight text-white sm:text-2xl sm:text-[26px]">
                       {service.title}
                     </h3>
@@ -154,17 +166,17 @@ export function ServicesSection() {
                       ))}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between border-t border-white/10 pt-4">
+                  <div className="pointer-events-none relative z-10 flex items-center justify-between border-t border-white/10 pt-4">
                     <span className="text-xs font-medium text-slate-400">Client Solutions</span>
                     <a
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-accent transition-colors hover:text-white"
+                      className={`inline-flex items-center gap-1.5 rounded text-xs font-semibold text-cyan-accent transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-cyan-accent/60 focus-visible:outline-none ${isInteractive ? 'pointer-events-auto' : 'pointer-events-none'}`}
                       href="#contact"
-                      onClick={(event) => event.stopPropagation()}
+                      tabIndex={isInteractive ? 0 : -1}
                     >
                       Inquire Now <ArrowForwardIcon className="h-3.5 w-3.5" />
                     </a>
                   </div>
-                </button>
+                </article>
               )
             })}
           </div>

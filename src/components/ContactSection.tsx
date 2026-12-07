@@ -224,7 +224,7 @@ export function ContactSection() {
                     <span className="block text-xs text-slate-400">General Enquiries</span>
                     <a
                       className="font-medium text-white transition-colors hover:text-cyan-accent"
-                      href="mailto:contact@haxtaglab.com"
+                      href="mailto:haxtaglab@gmail.com"
                     >
                       haxtaglab@gmail.com
                     </a>

@@ -27,23 +27,55 @@ export function Reveal({
     const el = ref.current
     if (!el) return
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion) {
+    const reveal = () => {
+      el.classList.remove('is-pending')
       el.classList.add('is-revealed')
+    }
+
+    const isInOrAboveViewport = () => el.getBoundingClientRect().top <= window.innerHeight
+
+    const reduceMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reduceMotion || typeof IntersectionObserver === 'undefined' || isInOrAboveViewport()) {
+      reveal()
       return
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        el.classList.add('is-revealed')
-        observer.unobserve(el)
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
-    )
+    let observer: IntersectionObserver | null = null
 
-    observer.observe(el)
-    return () => observer.disconnect()
+    const cleanup = () => {
+      observer?.disconnect()
+      window.removeEventListener('hashchange', onHashChange)
+    }
+
+    function onHashChange() {
+      if (!isInOrAboveViewport()) return
+      reveal()
+      cleanup()
+    }
+
+    try {
+      el.classList.add('is-pending')
+
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight) return
+          reveal()
+          cleanup()
+        },
+        { threshold: 0.01, rootMargin: '0px' },
+      )
+
+      observer.observe(el)
+      window.addEventListener('hashchange', onHashChange)
+    } catch {
+      reveal()
+      cleanup()
+    }
+
+    return cleanup
   }, [])
 
   return (

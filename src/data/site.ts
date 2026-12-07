@@ -1,5 +1,5 @@
 import dinemarkImg from '../assets/dinemark.png'
-import maduImg from '../assets/madu-tseylon.png'
+import maduImg from '../assets/madu-tseylon.webp'
 
 export const navLinks = [
   { href: '#home', label: 'Home' },
@@ -148,6 +148,8 @@ export type ProjectItem = {
   urlLabel: string
   image: string
   imageAlt: string
+  imageWidth?: number
+  imageHeight?: number
   panelClass: string
   layout: 'image-right' | 'image-left'
 }
@@ -186,6 +188,8 @@ export const projects: ProjectItem[] = [
     urlLabel: 'https://madutseylon.com/',
     image: maduImg,
     imageAlt: 'Madu Tseylon Tours river safari travel portal',
+    imageWidth: 1600,
+    imageHeight: 879,
     panelClass: 'bg-[#061845]',
     layout: 'image-left',
   },
