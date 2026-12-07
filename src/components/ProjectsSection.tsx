@@ -32,7 +32,11 @@ export function ProjectsSection() {
                       <img
                         alt={project.imageAlt}
                         className="h-full w-full object-cover object-top"
+                        decoding={project.id === 'madu' ? 'async' : undefined}
+                        height={project.imageHeight}
+                        loading={project.id === 'madu' ? 'lazy' : undefined}
                         src={project.image}
+                        width={project.imageWidth}
                       />
                     </div>
                   </BrowserFrame>

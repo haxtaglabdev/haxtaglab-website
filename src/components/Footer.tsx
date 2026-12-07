@@ -7,15 +7,17 @@ import {
   MailIcon,
   OpenInNewIcon,
   PhoneIcon,
-  TikTokIcon,
 } from './Icon'
 import { Reveal } from './Reveal'
 
 const socialLinks = [
-  { icon: FacebookIcon, label: 'Facebook', href: 'https://web.facebook.com/HaxtagLab' },
-  { icon: InstagramIcon, label: 'Instagram', href: 'https://web.facebook.com/HaxtagLab' },
-  { icon: LinkedInIcon, label: 'LinkedIn', href: 'https://web.facebook.com/HaxtagLab' },
-  { icon: TikTokIcon, label: 'TikTok', href: 'https://web.facebook.com/HaxtagLab' },
+  { icon: FacebookIcon, label: 'Facebook', href: 'https://www.facebook.com/HaxtagLab/' },
+  { icon: InstagramIcon, label: 'Instagram', href: 'https://www.instagram.com/haxtaglab/' },
+  {
+    icon: LinkedInIcon,
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/haxtaglab/posts/?feedView=all',
+  },
 ]
 
 export function Footer() {
@@ -101,7 +103,7 @@ export function Footer() {
                 </a>
                 <a
                   className="group flex items-center gap-3 text-slate-300 transition-colors hover:text-white"
-                  href="mailto:contact@haxtaglab.com"
+                  href="mailto:haxtaglab@gmail.com"
                 >
                   <MailIcon className="h-4 w-4 shrink-0 text-cyan-accent transition-transform duration-200 group-hover:scale-110" />
                   <span className="font-medium">haxtaglab@gmail.com</span>
